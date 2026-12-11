@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nibruis Contracting: drywall, painting & flooring site
 
-## Getting Started
+The lead-generation site for Nibruis Contracting (PA HIC #PA242055), a Bucks County, PA interior-finishing contractor. It's built with
+Next.js 16 (App Router, Cache Components), Tailwind CSS v4 and Motion for React.
 
-First, run the development server:
+The visual system is built from the Nibruis logo (off-white, near-black and construction yellow; a wide
+headline face that echoes the wordmark) and the company's own before/after photos. The design decisions,
+funnel and research behind them are in
+**[docs/design-reference.md](docs/design-reference.md)**.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # every route prerenders as static HTML
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## The funnel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every page offers the same two actions and nothing that competes with them:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Call:** a tap-to-call number in the header, hero, estimate section, footer and the sticky mobile bar
+- **Request an Estimate:** a short form (service, name, phone, ZIP) in the hero, a fuller form
+  in the closing estimate section, and the dedicated `/estimate` page
 
-## Learn More
+All forms post to one Server Action, `app/actions.ts`, which validates input, rejects spam with a
+honeypot field and delivers the lead.
 
-To learn more about Next.js, take a look at the following resources:
+### Receiving leads
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Set `LEAD_WEBHOOK_URL` (in `.env.local` or your host's env settings) to any endpoint that accepts
+a JSON POST: Zapier, Make, n8n, a CRM webhook, or an email service's inbound hook. Each lead
+looks like this:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```json
+{
+  "services": ["flooring", "painting"],
+  "name": "Jane Smith",
+  "phone": "2155550123",
+  "zip": "18940",
+  "email": "jane@example.com",
+  "timeline": "Within a month",
+  "details": "Basement: drywall + LVP",
+  "source": "service-flooring-hero",
+  "receivedAt": "2026-12-10T14:31:45.537Z"
+}
+```
 
-## Deploy on Vercel
+Without the variable, leads are printed to the server console so you can test locally.
+`source` tells you which form on which page produced the lead.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Customize
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| What | Where |
+|------|-------|
+| Business name, phone, hours, license, rating, owner, stats | `lib/site.ts` |
+| Service copy, FAQs, page H1s | `lib/services.ts` |
+| Before/after projects, promises, process steps, FAQ | `lib/content.ts` |
+| Project photos (files in `assets/projects/`) | `lib/images.ts` |
+| Home hero video (`public/media/`) and poster (`assets/hero/`) | `components/sections/HeroVideo.tsx` |
+| Logo (inline SVG) and favicon | `components/Logo.tsx`, `app/icon.svg` |
+| Colors, type utilities (`headline`, `label-caps`) | `app/globals.css` (`@theme`) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, sitemap and JSON-LD |
+
+> **Before launch:** the phone number (a fictional 555 number), email, base town, hours, warranty
+> terms and the flooring page's stock photo are still placeholders. The full checklist is in
+> [docs/design-reference.md §6](docs/design-reference.md#6-launch-checklist-content-to-swap).
+> Publish real reviews only.
+
+## Structure
+
+```
+app/
+  page.tsx                  Home: video hero + form, services, before & after, estimate
+  services/{drywall,painting,flooring}/page.tsx
+  estimate/page.tsx         Dedicated funnel page
+  actions.ts                Lead Server Action
+  sitemap.ts, robots.ts, icon.svg, not-found.tsx
+assets/projects/            Before/after photos (identical crops per pair)
+assets/hero/                Poster frame for the home hero video
+public/media/               Home hero video loop (1080p and 720p)
+components/
+  Logo.tsx                  Traced horizontal lockup (inline SVG)
+  layout/                   Header, Footer, MobileCtaBar
+  sections/                 HomeHero (+ HeroVideo), Hero (service pages), ServicesGrid, BeforeAfter, Process, Faq, EstimateSection
+  pages/ServicePage.tsx     Shared service-page template
+  forms/EstimateForm.tsx    Compact and full estimate forms
+  motion/                   MotionProvider, Reveal, FadeIn
+  ui/                       Icons, CTA buttons, section headings
+lib/                        Site config, content, lead validation
+```
+
+## Notes
+
+- Motion respects the visitor's OS "reduce motion" setting (`MotionConfig reducedMotion="user"`).
+  A `<noscript>` rule keeps scroll-reveal content visible without JavaScript.
+- `LocalBusiness` JSON-LD is emitted on every page.

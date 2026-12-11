@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens: see docs/design-reference.md §3.
+ * paper, ink and signal are sampled directly from the Nibruis logo artwork.
+ */
+@theme {
+  --color-paper: #ebeae5; /* logo off-white: page background */
+  --color-paper-deep: #e2e0d9; /* quiet alternate band */
+  --color-surface: #f7f6f3; /* form panels, inputs */
+  --color-ink: #101010; /* logo near-black: type, dark surfaces */
+  --color-ink-soft: #3b3a36; /* secondary text (≈9:1 on paper) */
+  --color-ink-muted: #5f5d58; /* captions, meta (≈5:1 on paper) */
+  --color-rule: #c9c6bd; /* thin dividers on paper */
+  --color-rule-strong: #8f8c84; /* input borders */
+  --color-signal: #f5bc00; /* logo construction yellow: primary button + thin rules only */
+  --color-signal-deep: #e0aa00; /* button hover */
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply overflow-x-clip bg-paper font-sans text-ink antialiased;
+  }
+
+  /* Keep anchored sections clear of the sticky header. */
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+
+  ::selection {
+    @apply bg-signal text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* One grid for every section: headings, copy and photos share these edges. */
+@utility container-page {
+  @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
+}
+
+/* Bold, wide headlines that echo the NIBRUIS wordmark. */
+@utility headline {
+  font-family: var(--font-display);
+  font-stretch: 105%;
+  font-variation-settings: "wdth" 105;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* Widely spaced capitals from CONTRACTING: short functional labels only (Before, After, form labels). */
+@utility label-caps {
+  font-family: var(--font-display);
+  font-stretch: 115%;
+  font-variation-settings: "wdth" 115;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+/* Brief highlight on the quote form when a CTA jumps to it. */
+@keyframes target-outline {
+  0%,
+  100% {
+    outline-color: rgb(245 188 0 / 0);
+  }
+  30% {
+    outline-color: rgb(245 188 0 / 1);
+  }
+}
+
+.quote-target:target {
+  outline: 3px solid transparent;
+  outline-offset: 4px;
+  animation: target-outline 1.6s var(--ease-out-expo) 0.3s 1;
 }
