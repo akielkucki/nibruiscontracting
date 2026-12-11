@@ -11,11 +11,11 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   phone: {
-    display: "(215) 555-0148", // PLACEHOLDER: 555-01xx numbers are reserved for fiction
-    href: "tel:+12155550148",
-    e164: "+1-215-555-0148",
+    display: "(267) 456-8134",
+    href: "tel:+12674568134",
+    e164: "+1-267-456-8134",
   },
-  email: "estimates@example.com", // PLACEHOLDER
+  email: "nibruiscontracting@gmail.com",
   city: "Doylestown", // PLACEHOLDER: confirm base town
   region: "PA",
   postalCode: "18901", // PLACEHOLDER

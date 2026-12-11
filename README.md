@@ -63,7 +63,7 @@ Without the variable, leads are printed to the server console so you can test lo
 | Colors, type utilities (`headline`, `label-caps`) | `app/globals.css` (`@theme`) |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, sitemap and JSON-LD |
 
-> **Before launch:** the phone number (a fictional 555 number), email, base town, hours, warranty
+> **Before launch:** the base town, hours, warranty
 > terms and the flooring page's stock photo are still placeholders. The full checklist is in
 > [docs/design-reference.md §6](docs/design-reference.md#6-launch-checklist-content-to-swap).
 > Publish real reviews only.

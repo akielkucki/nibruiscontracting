@@ -129,7 +129,8 @@ Rules: animate only transform and opacity; `MotionConfig reducedMotion="user"`; 
 
 All business details live in [`lib/site.ts`](../lib/site.ts):
 
-- [ ] Phone (currently a fictional 555 number), email, base town, postal code and hours
+- [x] Phone (267) 456-8134 and email nibruiscontracting@gmail.com
+- [ ] Base town, postal code and hours
 - [ ] Legal entity name, years in business, warranty terms, certifications, call-back promise
 - [x] PA Home Improvement Contractor number (PA HIC #PA242055, from the supplied photos)
 - [ ] Confirm the two project titles and descriptions in `lib/content.ts` match the actual work
