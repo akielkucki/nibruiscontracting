@@ -12,7 +12,7 @@ export default function Home() {
       <HomeHero
         source="home-hero"
         title="Walls, ceilings & floors, finished right."
-        intro={`${site.name} handles drywall, painting and flooring for homes across ${site.county}, from a single repair to a full interior.`}
+        intro={`${site.name} handles drywall, painting, flooring, electrical and HVAC for homes across ${site.county}, from a single repair to a full interior.`}
       />
       <ServicesGrid />
       <BeforeAfter projects={projects} />

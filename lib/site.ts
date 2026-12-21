@@ -5,9 +5,9 @@
 export const site = {
   name: "Nibruis Contracting",
   legalName: "Nibruis Contracting", // PLACEHOLDER: registered legal entity name
-  tagline: "Drywall · Painting · Flooring",
+  tagline: "Drywall · Painting · Flooring · Electrical · HVAC",
   description:
-    "Nibruis Contracting: drywall, painting and flooring for homes across Bucks County, PA. Free on-site estimates, written fixed-price quotes and clean, protected job sites.",
+    "Nibruis Contracting: drywall, painting, flooring, electrical and HVAC for homes across Bucks County, PA. Free on-site estimates, written fixed-price quotes and clean, protected job sites.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   phone: {
@@ -40,10 +40,8 @@ export const site = {
   certifications: ["EPA Lead-Safe (RRP) certified"], // PLACEHOLDER (license, insurance, quotes and warranty show in the footer credentials row)
 } as const;
 
+/** Header links after the Services menu (the service pages come from lib/services.ts). */
 export const nav = [
-  { label: "Drywall", href: "/services/drywall" },
-  { label: "Painting", href: "/services/painting" },
-  { label: "Flooring", href: "/services/flooring" },
   { label: "Projects", href: "/#projects" },
 ] as const;
 

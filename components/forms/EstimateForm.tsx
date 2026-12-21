@@ -1,18 +1,20 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import React, {useActionState, useId, useState, type InputHTMLAttributes, type ReactNode, SubmitEventHandler} from "react";
+import { useActionState, useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { submitEstimate } from "@/app/actions";
+import { AttributionFields } from "@/components/AttributionTracker";
 import { Icon } from "@/components/ui/Icon";
-import { initialLeadState, serviceOptions, timelineOptions, type LeadState } from "@/lib/lead";
+import { heardAboutOptions, initialLeadState, serviceOptions, timelineOptions, type LeadState } from "@/lib/lead";
 import { site } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * The estimate form used everywhere on the site.
- * - compact: 4 fields (service, name, phone, ZIP), for heroes
+ * - compact: service, name, phone, ZIP + "how did you hear about us" (optional), for heroes
  * - full: adds email, timeline and project notes (all optional), for /estimate and CTA bands
+ * Every form also sends the visitor's saved UTM / ad-click attribution as hidden fields.
  * Research: ≤5 required fields, action-specific button copy, trust next to submit.
  * Visual: flat surfaces, square corners, thin borders; the yellow submit is the page's primary action.
  * Pass submitTone="ink" where a yellow button already leads the view (the home hero).
@@ -62,6 +64,7 @@ export function EstimateForm({
           )}
 
           <input type="hidden" name="source" value={source} />
+          <AttributionFields />
           {/* Honeypot */}
           <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
             <label>
@@ -165,28 +168,12 @@ export function EstimateForm({
                   defaultValue={state.values?.email}
                   error={state.errors?.email}
                 />
-                <div>
-                  <label htmlFor={`${id}-timeline`} className="mb-1.5 block text-sm font-semibold text-ink">
-                    Timeline <span className="font-normal text-ink-muted">(optional)</span>
-                  </label>
-                  <div className="relative">
-                    <select
-                      id={`${id}-timeline`}
-                      name="timeline"
-                      defaultValue={state.values?.timeline ?? ""}
-                      className="h-12 w-full appearance-none border border-rule-strong bg-white px-4 pr-10 text-[15px] text-ink transition-colors outline-none hover:border-ink focus:border-ink focus:ring-1 focus:ring-ink"
-                    >
-                      <option value="">Select one</option>
-                      {timelineOptions.map((t) => (
-                        <option key={t}>{t}</option>
-                      ))}
-                    </select>
-                    <Icon
-                      name="chevronDown"
-                      className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-ink-muted"
-                    />
-                  </div>
-                </div>
+                <Select
+                  label="Timeline"
+                  name="timeline"
+                  options={timelineOptions}
+                  defaultValue={state.values?.timeline}
+                />
                 <div className="sm:col-span-2">
                   <label htmlFor={`${id}-details`} className="mb-1.5 block text-sm font-semibold text-ink">
                     Tell us about the project <span className="font-normal text-ink-muted">(optional)</span>
@@ -202,6 +189,14 @@ export function EstimateForm({
                 </div>
               </>
             )}
+
+            <Select
+              label="How did you hear about us?"
+              name="heardAbout"
+              options={heardAboutOptions}
+              defaultValue={state.values?.heardAbout}
+              className={full ? "sm:col-span-2" : ""}
+            />
           </div>
 
           <AnimatePresence>
@@ -287,6 +282,46 @@ function Field({
         {...input}
       />
       <FieldError id={`${id}-err`} msg={error} />
+    </div>
+  );
+}
+
+function Select({
+  label,
+  name,
+  options,
+  defaultValue,
+  className = "",
+}: {
+  label: string;
+  name: string;
+  options: readonly string[];
+  defaultValue?: string;
+  className?: string;
+}) {
+  const id = useId();
+  return (
+    <div className={className}>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-ink">
+        {label} <span className="font-normal text-ink-muted">(optional)</span>
+      </label>
+      <div className="relative">
+        <select
+          id={id}
+          name={name}
+          defaultValue={defaultValue ?? ""}
+          className="h-12 w-full appearance-none border border-rule-strong bg-white px-4 pr-10 text-[15px] text-ink transition-colors outline-none hover:border-ink focus:border-ink focus:ring-1 focus:ring-ink"
+        >
+          <option value="">Select one</option>
+          {options.map((o) => (
+            <option key={o}>{o}</option>
+          ))}
+        </select>
+        <Icon
+          name="chevronDown"
+          className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-ink-muted"
+        />
+      </div>
     </div>
   );
 }

@@ -1,7 +1,11 @@
+import { describeChannel, parseAttribution, type Attribution } from "./attribution";
+
 export const serviceOptions = [
   { value: "drywall", label: "Drywall" },
   { value: "painting", label: "Painting" },
   { value: "flooring", label: "Flooring" },
+  { value: "electrical", label: "Electrical" },
+  { value: "hvac", label: "HVAC" },
 ] as const;
 
 export const timelineOptions = [
@@ -11,7 +15,20 @@ export const timelineOptions = [
   "Just planning / pricing",
 ] as const;
 
-export type LeadField = "services" | "name" | "phone" | "zip" | "email" | "timeline" | "details";
+/** "How did you hear about us?" Self-reported, so it also catches word of mouth that UTMs can't. */
+export const heardAboutOptions = [
+  "Google search",
+  "Google Maps",
+  "Instagram",
+  "Facebook",
+  "Nextdoor",
+  "Friend, family or neighbor",
+  "Saw our truck or a yard sign",
+  "Worked with you before",
+  "Other",
+] as const;
+
+export type LeadField = "services" | "name" | "phone" | "zip" | "email" | "timeline" | "heardAbout" | "details";
 
 export type LeadState = {
   status: "idle" | "error" | "success";
@@ -32,7 +49,13 @@ export type Lead = {
   email?: string;
   timeline?: string;
   details?: string;
+  heardAbout?: string;
+  /** Which form on the site, e.g. "home-hero". */
   source?: string;
+  /** Readable summary of the attribution, e.g. "Google Ads". */
+  channel: string;
+  /** UTM parameters, ad click IDs, landing page and referrer, as captured in the browser. */
+  attribution?: Attribution;
 };
 
 const str = (v: FormDataEntryValue | null) => (typeof v === "string" ? v.trim() : "");
@@ -49,6 +72,7 @@ export function parseLead(formData: FormData):
     email: str(formData.get("email")).slice(0, 200),
     timeline: str(formData.get("timeline")).slice(0, 60),
     details: str(formData.get("details")).slice(0, 2000),
+    heardAbout: str(formData.get("heardAbout")).slice(0, 60),
   };
 
   const errors: NonNullable<LeadState["errors"]> = {};
@@ -64,6 +88,8 @@ export function parseLead(formData: FormData):
 
   if (Object.keys(errors).length > 0) return { ok: false, errors, values };
 
+  const attribution = parseAttribution(formData);
+
   return {
     ok: true,
     lead: {
@@ -74,7 +100,10 @@ export function parseLead(formData: FormData):
       email: values.email || undefined,
       timeline: values.timeline || undefined,
       details: values.details || undefined,
+      heardAbout: (heardAboutOptions as readonly string[]).includes(values.heardAbout) ? values.heardAbout : undefined,
       source: str(formData.get("source")).slice(0, 200) || undefined,
+      channel: describeChannel(attribution),
+      attribution,
     },
   };
 }

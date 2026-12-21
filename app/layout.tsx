@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Inter } from "next/font/google";
+import { AttributionTracker } from "@/components/AttributionTracker";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
@@ -16,7 +17,7 @@ const sans = Inter({ variable: "--font-inter", subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Drywall, Painting & Flooring in Bucks County, PA | ${site.name}`,
+    default: `Drywall, Painting, Flooring, Electrical & HVAC in Bucks County, PA | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_US",
-    title: `Drywall, Painting & Flooring in Bucks County | ${site.name}`,
+    title: `Drywall, Painting, Flooring, Electrical & HVAC in Bucks County | ${site.name}`,
     description: site.description,
   },
   formatDetection: { telephone: true },
@@ -59,7 +60,7 @@ const jsonLd = {
   })),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Drywall, painting and flooring",
+    name: "Drywall, painting, flooring, electrical and HVAC",
     itemListElement: services.map((s) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name: s.title, url: `${site.url}/services/${s.slug}` },
@@ -91,6 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <AttributionTracker />
         <MotionProvider>
           <Header />
           <main id="main" className="flex-1">

@@ -5,7 +5,7 @@ import { promises, steps } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Request an Estimate: Drywall, Painting & Flooring",
+  title: "Request an Estimate: Drywall, Painting, Flooring, Electrical & HVAC",
   description: `Request a free, no-obligation on-site estimate from ${site.name} in ${site.county}. We call back within ${site.responseTime}. Or call ${site.phone.display}.`,
   alternates: { canonical: "/estimate" },
 };

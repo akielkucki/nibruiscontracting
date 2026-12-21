@@ -19,7 +19,7 @@ export function Footer() {
         <div className="lg:col-span-5">
           <Logo tone="dark" className="h-9 lg:h-10" />
           <p className="mt-8 max-w-sm text-[15px] leading-relaxed">
-            Drywall, painting and flooring for homes across {site.county}. One crew, one written quote, one team
+            Drywall, painting, flooring, electrical and HVAC for homes across {site.county}. One crew, one written quote, one team
             accountable for the finish.
           </p>
         </div>

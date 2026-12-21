@@ -89,8 +89,8 @@ export const faqs = [
     a: "Yes. We're a registered Pennsylvania Home Improvement Contractor and carry general liability and workers' compensation insurance. We're happy to send certificates before we start.",
   },
   {
-    q: "Can you do drywall, flooring and painting in the same project?",
-    a: "That's our specialty. One crew sequences the work: drywall, then paint, then floors last so they stay pristine. It's usually faster and cheaper than hiring three trades.",
+    q: "Can you handle several trades in the same project?",
+    a: "That's our specialty. One crew sequences the work: electrical and HVAC rough-in first, then drywall, then paint, then floors last so they stay pristine. It's usually faster and cheaper than coordinating separate contractors.",
   },
   {
     q: "How soon can you start?",

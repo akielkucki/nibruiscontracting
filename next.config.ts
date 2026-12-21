@@ -6,8 +6,8 @@ const nextConfig: NextConfig = {
   images: {
     // 90 keeps drywall and paint finishes crisp in the before/after photos.
     qualities: [75, 90],
-    // Only the flooring page's placeholder photo is still served from Unsplash.
-    // Remove this entry once a real flooring photo replaces it.
+    // The flooring, electrical and HVAC placeholder photos are still served from Unsplash.
+    // Remove this entry once real project photos replace them (lib/images.ts).
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
   turbopack: {

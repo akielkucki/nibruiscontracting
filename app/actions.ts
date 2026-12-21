@@ -51,6 +51,7 @@ export async function submitEstimate(_prev: LeadState, formData: FormData): Prom
         zip: lead.zip,
         email: lead.email,
         timeline: lead.timeline,
+        heardAbout: lead.heardAbout,
         details: lead.details,
       },
     };

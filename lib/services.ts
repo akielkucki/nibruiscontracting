@@ -1,10 +1,12 @@
 import { projectPhotos, stockPhotos, type Photo } from "./images";
 
-export type ServiceSlug = "drywall" | "flooring" | "painting";
+export type ServiceSlug = "drywall" | "flooring" | "painting" | "electrical" | "hvac";
 
 export type Service = {
   slug: ServiceSlug;
   name: string;
+  /** The name as it reads mid-sentence: "drywall", but "HVAC". */
+  lower: string;
   title: string;
   /** Page H1: names the service and the area (design-reference pattern 1). */
   h1: string;
@@ -26,6 +28,7 @@ export const services: Service[] = [
   {
     slug: "drywall",
     name: "Drywall",
+    lower: "drywall",
     title: "Drywall Installation & Repair",
     h1: "Drywall installation & repair in Bucks County",
     metaTitle: "Drywall Installation & Repair in Bucks County, PA",
@@ -64,6 +67,7 @@ export const services: Service[] = [
   {
     slug: "painting",
     name: "Painting",
+    lower: "painting",
     title: "Interior & Exterior Painting",
     h1: "Interior & exterior painting in Bucks County",
     metaTitle: "Interior & Exterior Painting in Bucks County, PA",
@@ -102,6 +106,7 @@ export const services: Service[] = [
   {
     slug: "flooring",
     name: "Flooring",
+    lower: "flooring",
     title: "Flooring Installation",
     h1: "Flooring installation in Bucks County",
     metaTitle: "Flooring Installation in Bucks County, PA: LVP, Hardwood & Tile",
@@ -132,6 +137,84 @@ export const services: Service[] = [
       {
         q: "How long before we can walk on the new floor?",
         a: "Floating floors and LVP can be walked on immediately. Glue-down hardwood and tile need 24 hours before light traffic. We'll plan the install around your routine.",
+      },
+    ],
+  },
+  {
+    // PLACEHOLDER: confirm the scope below matches the work you take on, and add your
+    // electrical license/registration details where your municipalities require one.
+    slug: "electrical",
+    name: "Electrical",
+    lower: "electrical",
+    title: "Residential Electrical",
+    h1: "Residential electrical work in Bucks County",
+    metaTitle: "Residential Electrical Services in Bucks County, PA",
+    metaDescription:
+      "Lighting, outlets, ceiling fans, panel upgrades and remodel wiring across Bucks County. Permitted, inspected work with clean patching. Free estimates.",
+    short: "Lighting, outlets, panels & remodel wiring, patched and painted after.",
+    intro:
+      "New lighting, more outlets, a panel with room to grow: we do the wiring and then patch and paint what we opened, so you're not left with holes and a second contractor to call.",
+    highlights: ["Recessed & fixture lighting", "Outlets, switches & GFCIs", "Panel upgrades", "Remodel & basement wiring"],
+    includes: [
+      { title: "Lighting", body: "Recessed cans, pendants, under-cabinet strips and fixture swaps, with dimmers that don't buzz or flicker." },
+      { title: "Outlets, switches & GFCIs", body: "Added circuits and outlets, USB and smart switches, and GFCI/AFCI protection where code calls for it." },
+      { title: "Ceiling fans", body: "Fans hung on properly rated boxes and braced so they run quiet and wobble-free." },
+      { title: "Panel upgrades", body: "Service and panel upgrades for EV chargers, additions and older homes running out of breaker space." },
+      { title: "Remodel & basement wiring", body: "Rough-in for finished basements, kitchens and additions, sequenced ahead of our own drywall crew." },
+      { title: "Troubleshooting & repairs", body: "Dead outlets, tripping breakers and flickering lights traced to the cause and fixed." },
+    ],
+    photo: stockPhotos.electricalPanel,
+    faqs: [
+      {
+        q: "Do you pull permits for electrical work?",
+        a: "Yes, whenever the township requires one. We schedule the inspections and keep the paperwork with your project file, so it's there when you sell.",
+      },
+      {
+        q: "Will you patch the walls after running new wire?",
+        a: "Yes, and that's the advantage of one crew. We fish wire through the smallest openings we can, then patch, texture-match and paint them ourselves.",
+      },
+      {
+        q: "Can my panel handle an EV charger?",
+        a: "Often, but not always. We'll check your service size and existing load at the estimate and tell you whether you need a new circuit only or a panel upgrade.",
+      },
+    ],
+  },
+  {
+    // PLACEHOLDER: confirm the scope below matches the work you take on, and add your
+    // EPA Section 608 certification (required for refrigerant work) if you hold it.
+    slug: "hvac",
+    name: "HVAC",
+    lower: "HVAC",
+    title: "Heating & Cooling (HVAC)",
+    h1: "Heating & cooling services in Bucks County",
+    metaTitle: "HVAC Installation & Repair in Bucks County, PA",
+    metaDescription:
+      "Furnace, heat pump, central AC and ductless mini-split installation and repair across Bucks County. Ductwork for remodels and basements. Free estimates.",
+    short: "Furnaces, heat pumps, AC & mini-splits, plus ductwork for remodels.",
+    intro:
+      "Comfortable rooms come from equipment sized for your house and ducts that actually deliver the air. We install and repair heating and cooling, and run ductwork for basements and additions before the walls close up.",
+    highlights: ["Furnaces & heat pumps", "Central air conditioning", "Ductless mini-splits", "Ductwork for remodels"],
+    includes: [
+      { title: "Furnaces & boilers", body: "Replacement and repair of gas and oil heating, sized to your home rather than to the old unit." },
+      { title: "Heat pumps", body: "Cold-climate heat pumps that heat efficiently through a Pennsylvania winter and cool all summer." },
+      { title: "Central air", body: "New and replacement AC systems, matched to your furnace and ductwork for even cooling." },
+      { title: "Ductless mini-splits", body: "Quiet, efficient comfort for additions, finished attics, garages and rooms the ducts never reached." },
+      { title: "Ductwork & airflow", body: "New runs and returns for basements and additions, plus sealing and rebalancing for hot and cold rooms." },
+      { title: "Thermostats & air quality", body: "Smart thermostats, humidifiers and better filtration for drier winters and cleaner air." },
+    ],
+    photo: stockPhotos.hvacCondenser,
+    faqs: [
+      {
+        q: "Repair or replace my system?",
+        a: "We'll give you both numbers. As a rule of thumb, a system over 15 years old that needs a major repair is usually better replaced, but we'll never push a replacement you don't need.",
+      },
+      {
+        q: "Can you add heating and cooling to my finished basement?",
+        a: "Yes. We extend your existing ductwork when the system has capacity, or add a ductless mini-split when it doesn't, then frame and drywall around it with our own crew.",
+      },
+      {
+        q: "Are heat pumps worth it in Pennsylvania?",
+        a: "For most homes, yes. Modern cold-climate heat pumps keep heating efficiently well below freezing, and utility rebates can offset part of the cost. We'll walk you through what applies to your home.",
       },
     ],
   },

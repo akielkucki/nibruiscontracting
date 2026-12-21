@@ -26,8 +26,8 @@ export const projectPhotos = {
 } satisfies Record<string, Photo>;
 
 /**
- * PLACEHOLDER: stock photo (Unsplash, free license) for the flooring page until real
- * flooring project photos are available.
+ * PLACEHOLDER: stock photos (Unsplash, free license) for the flooring, electrical and HVAC
+ * pages until real project photos are available.
  */
 export const stockPhotos = {
   flooringInstall: {
@@ -35,5 +35,17 @@ export const stockPhotos = {
     alt: "Installer laying click-lock plank flooring across a room",
     width: 1600,
     height: 1200,
+  },
+  electricalPanel: {
+    src: "https://images.unsplash.com/photo-1576446470246-499c738d1c8e?auto=format&fit=crop&q=80",
+    alt: "Rows of circuit breakers in a home electrical panel",
+    width: 1600,
+    height: 1200,
+  },
+  hvacCondenser: {
+    src: "https://images.unsplash.com/photo-1718203862467-c33159fdc504?auto=format&fit=crop&q=80",
+    alt: "Outdoor air-conditioning condenser beside a brick wall",
+    width: 1500,
+    height: 1000,
   },
 } satisfies Record<string, Photo>;

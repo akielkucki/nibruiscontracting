@@ -22,7 +22,7 @@ export function serviceMetadata(slug: ServiceSlug): Metadata {
   };
 }
 
-/** Shared body for /services/drywall, /services/painting and /services/flooring. */
+/** Shared body for every /services/<slug> page. */
 export function ServicePage({ slug }: { slug: ServiceSlug }) {
   const service = getService(slug)!;
   const others = services.filter((s) => s.slug !== service.slug);
@@ -67,7 +67,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           <SectionHeading
             id="included-title"
             title="What’s Included"
-            intro={`Every ${service.name.toLowerCase()} job includes furniture moving, floor and surface protection, daily cleanup and a final walkthrough at no extra charge.`}
+            intro={`Every ${service.lower} job includes furniture moving, floor and surface protection, daily cleanup and a final walkthrough at no extra charge.`}
           />
           <RevealGroup as="ul" className="mt-14 grid border-t border-ink sm:grid-cols-2 sm:gap-x-8 lg:mt-20 lg:grid-cols-3">
             {service.includes.map((item) => (
@@ -95,7 +95,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           />
           <ul className="mt-14 grid border-t border-ink md:grid-cols-2 lg:mt-20">
             {others.map((s, i) => (
-              <li key={s.slug} className={`border-b border-rule ${i === 1 ? "md:border-l md:pl-8" : "md:pr-8"}`}>
+              <li key={s.slug} className={`border-b border-rule ${i % 2 === 1 ? "md:border-l md:pl-8" : "md:pr-8"}`}>
                 <Link href={`/services/${s.slug}`} className="group flex items-center justify-between gap-6 py-8">
                   <span>
                     <span className="headline block text-2xl">{s.title}</span>
