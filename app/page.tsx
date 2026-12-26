@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <HomeHero
         source="home-hero"
-        title="Walls, ceilings & floors, finished right."
+        title="One Contact, Every Trade"
         intro={`${site.name} handles drywall, painting, flooring, electrical and HVAC for homes across ${site.county}, from a single repair to a full interior.`}
       />
       <ServicesGrid />

@@ -20,9 +20,10 @@ export function LogoLockup({ className = "" }: { className?: string }) {
   );
 }
 
-export function Logo({ tone = "light", className = "h-9 lg:h-10" }: { tone?: "light" | "dark"; className?: string }) {
+/** The lockup as a home link. Letterforms take the text color of the band it sits on. */
+export function Logo({ className = "h-9" }: { className?: string }) {
   return (
-    <Link href="/" aria-label={`${site.name}, home`} className={`inline-flex shrink-0 ${tone === "dark" ? "text-paper" : "text-ink"}`}>
+    <Link href="/" aria-label={`${site.name}, home`} className="inline-flex shrink-0">
       <LogoLockup className={`w-auto ${className}`} />
     </Link>
   );

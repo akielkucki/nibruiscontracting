@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { BeforeAfter } from "@/components/sections/BeforeAfter";
 import { EstimateSection } from "@/components/sections/EstimateSection";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
-import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ServiceTile } from "@/components/ui/ServiceTile";
 import { faqs as generalFaqs, projects } from "@/lib/content";
 import { getService, services, type ServiceSlug } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -18,7 +17,15 @@ export function serviceMetadata(slug: ServiceSlug): Metadata {
     title: service.metaTitle,
     description: service.metaDescription,
     alternates: { canonical: `/services/${service.slug}` },
-    openGraph: { title: `${service.metaTitle} | ${site.name}`, description: service.metaDescription },
+    // A page's openGraph replaces the layout's, picture included, so repeat the shared parts here.
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      locale: "en_US",
+      title: `${service.metaTitle} | ${site.name}`,
+      description: service.metaDescription,
+      images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: `${site.name}: One Contact, Every Trade` }],
+    },
   };
 }
 
@@ -40,21 +47,21 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         photoCaption={service.photoCaption}
         defaultServices={[service.slug]}
         breadcrumb={
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-muted">
+          <nav aria-label="Breadcrumb" className="mb-6 text-[15px] text-fg-muted">
             <ol className="flex items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-ink">
+                <Link href="/" className="hover:text-fg">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/#services" className="hover:text-ink">
+                <Link href="/#services" className="hover:text-fg">
                   Services
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-ink">
+              <li aria-current="page" className="text-fg">
                 {service.name}
               </li>
             </ol>
@@ -62,21 +69,22 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         }
       />
 
-      <section aria-labelledby="included-title" className="border-t border-rule py-20 lg:py-28">
+      <section aria-labelledby="included-title" className="py-20 lg:py-28">
         <div className="container-page">
           <SectionHeading
             id="included-title"
             title="What’s Included"
-            intro={`Every ${service.lower} job includes furniture moving, floor and surface protection, daily cleanup and a final walkthrough at no extra charge.`}
+            intro={`Every ${service.lower} job includes ${service.furnitureMovingQuoted ? "" : "furniture moving, "}floor and surface protection, daily cleanup and a final walkthrough.`}
           />
-          <RevealGroup as="ul" className="mt-14 grid border-t border-ink sm:grid-cols-2 sm:gap-x-8 lg:mt-20 lg:grid-cols-3">
+          <ul className="mt-12 grid border-t border-fg sm:grid-cols-2 sm:gap-x-8 lg:mt-16 lg:grid-cols-3">
             {service.includes.map((item) => (
-              <RevealItem as="li" key={item.title} className="border-b border-rule py-8">
-                <h3 className="headline text-xl">{item.title}</h3>
-                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-soft">{item.body}</p>
-              </RevealItem>
+              <li key={item.title} className="border-b border-line py-8">
+                <h3 className="headline text-2xl">{item.title}</h3>
+                <p className="mt-3 max-w-md text-base leading-relaxed text-fg-soft">{item.body}</p>
+              </li>
             ))}
-          </RevealGroup>
+          </ul>
+          {service.includesNote && <p className="mt-8 max-w-3xl text-lg leading-relaxed font-semibold">{service.includesNote}</p>}
         </div>
       </section>
 
@@ -86,23 +94,17 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
 
       <Faq items={[...service.faqs, ...generalFaqs.slice(0, 3)]} title={`${service.name} Questions`} />
 
-      <section aria-labelledby="other-title" className="border-t border-rule py-20 lg:py-28">
+      <section aria-labelledby="other-title" className="tone-dark bg-ink pt-20 lg:pt-28">
         <div className="container-page">
           <SectionHeading
             id="other-title"
             title="Other Services"
-            intro="Bundled projects finish faster, with one schedule and one crew sequencing the work."
+            intro="Bundled projects finish faster, with one schedule and one point of contact sequencing the work."
           />
-          <ul className="mt-14 grid border-t border-ink md:grid-cols-2 lg:mt-20">
-            {others.map((s, i) => (
-              <li key={s.slug} className={`border-b border-rule ${i % 2 === 1 ? "md:border-l md:pl-8" : "md:pr-8"}`}>
-                <Link href={`/services/${s.slug}`} className="group flex items-center justify-between gap-6 py-8">
-                  <span>
-                    <span className="headline block text-2xl">{s.title}</span>
-                    <span className="mt-2 block text-[15px] text-ink-soft">{s.short}</span>
-                  </span>
-                  <Icon name="arrow" className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
+          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-16">
+            {others.map((s) => (
+              <li key={s.slug}>
+                <ServiceTile service={s} sizes="(min-width: 1360px) 634px, (min-width: 640px) 48vw, 100vw" />
               </li>
             ))}
           </ul>

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
-import { Reveal } from "@/components/motion/Reveal";
+import { textLink } from "@/components/ui/Cta";
 import { Icon } from "@/components/ui/Icon";
 import { site } from "@/lib/site";
 
@@ -11,24 +11,24 @@ type Item = { q: string; a: string };
 /** Objection-handling FAQ (pattern 13). Flat accordion on hairlines; first item open. */
 export function Faq({ items, title = "Questions & Answers" }: { items: readonly Item[]; title?: string }) {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="border-t border-rule py-20 lg:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="py-20 lg:py-28">
       <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-8">
-        <Reveal className="lg:sticky lg:top-32 lg:col-span-4 lg:self-start">
-          <h2 id="faq-title" className="headline text-[34px] sm:text-5xl lg:text-[44px]">
+        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+          <h2 id="faq-title" className="headline headline-section">
             {title}
           </h2>
-          <p className="mt-6 max-w-sm text-lg leading-relaxed text-ink-soft">
+          <p className="mt-6 max-w-sm text-lg leading-relaxed text-fg-soft">
             Still have a question? Talk to a project lead, not a call center:{" "}
-            <a href={site.phone.href} className="font-semibold whitespace-nowrap text-ink underline decoration-rule underline-offset-[6px] hover:decoration-ink">
+            <a href={site.phone.href} className={`whitespace-nowrap ${textLink}`}>
               {site.phone.display}
             </a>
             .
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal className="lg:col-span-7 lg:col-start-6">
+        <div className="lg:col-span-7">
           <Accordion items={items} />
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -39,11 +39,11 @@ function Accordion({ items }: { items: readonly Item[] }) {
   const id = useId();
 
   return (
-    <ul className="border-t border-ink">
+    <ul className="border-t border-fg">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
-          <li key={item.q} className="border-b border-rule">
+          <li key={item.q} className="border-b border-line">
             <h3>
               <button
                 type="button"
@@ -51,13 +51,13 @@ function Accordion({ items }: { items: readonly Item[] }) {
                 aria-expanded={isOpen}
                 aria-controls={`${id}-a${i}`}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-semibold text-ink transition-colors hover:text-ink-soft"
+                className="flex w-full items-center justify-between gap-6 py-6 cursor-pointer text-left text-xl leading-snug font-semibold tracking-[-0.015em] transition-colors hover:text-fg-soft"
               >
                 {item.q}
                 <motion.span
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={{ duration: 0.3 }}
-                  className="grid size-8 shrink-0 place-items-center border border-ink"
+                  className="grid size-9 shrink-0 place-items-center rounded-full border border-fg"
                 >
                   <Icon name="plus" className="size-4" strokeWidth={2} />
                 </motion.span>
@@ -75,7 +75,7 @@ function Accordion({ items }: { items: readonly Item[] }) {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-2xl pr-14 pb-7 text-[16px] leading-relaxed text-ink-soft">{item.a}</p>
+                  <p className="max-w-2xl pr-14 pb-7 text-[17px] leading-relaxed text-fg-soft">{item.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

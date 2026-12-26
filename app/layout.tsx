@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { AttributionTracker } from "@/components/AttributionTracker";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -9,10 +9,8 @@ import { services } from "@/lib/services";
 import { site, towns } from "@/lib/site";
 import "./globals.css";
 
-// Wide, heavy grotesque for headlines (echoes the NIBRUIS wordmark); the width axis is set in globals.css.
-const display = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
-// Neutral, highly readable body face.
-const sans = Inter({ variable: "--font-inter", subsets: ["latin"] });
+// One typeface for the whole site: a sturdy grotesque that suits the NIBRUIS wordmark.
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -28,17 +26,20 @@ export const metadata: Metadata = {
     title: `Drywall, Painting, Flooring, Electrical & HVAC in Bucks County | ${site.name}`,
     description: site.description,
   },
+  // The preview picture itself is app/opengraph-image.jpg.
+  twitter: { card: "summary_large_image" },
   formatDetection: { telephone: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EBEAE5",
+  themeColor: "#101010",
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
   name: site.name,
+  legalName: site.legalName,
   description: site.description,
   url: site.url,
   telephone: site.phone.e164,
@@ -46,9 +47,7 @@ const jsonLd = {
   foundingDate: String(site.founded),
   address: {
     "@type": "PostalAddress",
-    addressLocality: site.city,
     addressRegion: site.region,
-    postalCode: site.postalCode,
     addressCountry: "US",
   },
   areaServed: [{ "@type": "AdministrativeArea", name: "Bucks County, PA" }, ...towns.map((t) => ({ "@type": "City", name: `${t}, PA` }))],
@@ -73,22 +72,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${display.variable} ${sans.variable}`}
+      className={archivo.variable}
     >
-      <head>
-        {/* Without JS, scroll-reveal content must still be visible. */}
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-      </head>
-      <body className="flex min-h-dvh flex-col">
+      <body className="tone-light flex min-h-dvh flex-col bg-paper">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <a
           href="#main"
-          className="sr-only z-[60] bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-[60] rounded-full bg-signal px-5 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>

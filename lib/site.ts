@@ -4,11 +4,19 @@
  */
 export const site = {
   name: "Nibruis Contracting",
-  legalName: "Nibruis Contracting", // PLACEHOLDER: registered legal entity name
+  legalName: "NBI Home Solutions LLC", // Nibruis Contracting is its trade name
   tagline: "Drywall · Painting · Flooring · Electrical · HVAC",
   description:
     "Nibruis Contracting: drywall, painting, flooring, electrical and HVAC for homes across Bucks County, PA. Free on-site estimates, written fixed-price quotes and clean, protected job sites.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /**
+   * The live address, used for link previews, the sitemap and canonical links. Set NEXT_PUBLIC_SITE_URL
+   * at the host, e.g. https://www.example.com. On Vercel the production domain is picked up without it.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
 
   phone: {
     display: "(267) 456-8134",
@@ -16,11 +24,9 @@ export const site = {
     e164: "+1-267-456-8134",
   },
   email: "nibruiscontracting@gmail.com",
-  city: "Doylestown", // PLACEHOLDER: confirm base town
   region: "PA",
-  postalCode: "18901", // PLACEHOLDER
   county: "Bucks County",
-  serviceArea: "Bucks County and nearby Montgomery County",
+  serviceArea: "Lower Bucks County, PA",
 
   hours: [
     { days: "Mon–Fri", time: "7am – 6pm" },
@@ -32,12 +38,13 @@ export const site = {
     { days: ["Saturday"], opens: "08:00", closes: "14:00" },
   ],
 
-  responseTime: "1 business hour", // PLACEHOLDER: confirm the promise you can keep
-  estimateWindow: "48 hours",
+  /** Reads after "call you" / "call-back". */
+  responseTime: "the same business day",
+  /** Reads after "on-site visit, usually". */
+  estimateWindow: "within a week",
   founded: 2009, // PLACEHOLDER
   license: "PA HIC #PA242055", // From the supplied project photos
   warranty: "2-year workmanship warranty", // PLACEHOLDER terms
-  certifications: ["EPA Lead-Safe (RRP) certified"], // PLACEHOLDER (license, insurance, quotes and warranty show in the footer credentials row)
 } as const;
 
 /** Header links after the Services menu (the service pages come from lib/services.ts). */
@@ -47,32 +54,13 @@ export const nav = [
 
 /** Towns shown on the site, most-served first. */
 export const towns = [
-  "Doylestown",
+  "Bensalem",
+  "Levittown",
+  "Bristol",
+  "Langhorne",
+  "Feasterville-Trevose",
   "Newtown",
   "Yardley",
-  "New Hope",
-  "Langhorne",
-  "Warminster",
-  "Warrington",
-  "Quakertown",
-  "Perkasie",
-  "Levittown",
-  "Bensalem",
-  "Chalfont",
-  "Richboro",
-  "Southampton",
-  "Holland",
-  "Washington Crossing",
-  "Buckingham",
-  "Jamison",
-  "Furlong",
-  "Dublin",
-  "Sellersville",
-  "Bristol",
-  "Fairless Hills",
-  "Morrisville",
-  "Feasterville",
-  "Lahaska",
 ] as const;
 
 /** ZIP → town for the instant service-area check. */
@@ -122,12 +110,4 @@ export const serviceZips: Record<string, string> = {
   "19056": "Levittown",
   "19057": "Levittown",
   "19067": "Yardley",
-  // Nearby Montgomery County towns we also cover
-  "18936": "Montgomeryville",
-  "18964": "Souderton",
-  "18969": "Telford",
-  "19006": "Huntingdon Valley",
-  "19040": "Hatboro",
-  "19044": "Horsham",
-  "19090": "Willow Grove",
 };

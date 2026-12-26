@@ -2,26 +2,52 @@
 
 /*
  * Design tokens: see docs/design-reference.md §3.
- * paper, ink and signal are sampled directly from the Nibruis logo artwork.
+ * One accent (the logo's construction yellow), near-black, and warm off-whites. Nothing else.
  */
 @theme {
-  --color-paper: #ebeae5; /* logo off-white: page background */
-  --color-paper-deep: #e2e0d9; /* quiet alternate band */
-  --color-surface: #f7f6f3; /* form panels, inputs */
-  --color-ink: #101010; /* logo near-black: type, dark surfaces */
-  --color-ink-soft: #3b3a36; /* secondary text (≈9:1 on paper) */
-  --color-ink-muted: #5f5d58; /* captions, meta (≈5:1 on paper) */
-  --color-rule: #c9c6bd; /* thin dividers on paper */
-  --color-rule-strong: #8f8c84; /* input borders */
-  --color-signal: #f5bc00; /* logo construction yellow: primary button + thin rules only */
-  --color-signal-deep: #e0aa00; /* button hover */
+  --color-ink: #101010; /* logo near-black: dark bands, type */
+  --color-paper: #f6f4ef; /* warm off-white: light bands */
+  --color-paper-deep: #ebeae5; /* logo off-white: alternate light band */
+  --color-surface: #ffffff; /* cards, form panels, inputs */
+  --color-signal: #f5bc00; /* logo construction yellow: primary button and small markers */
+  --color-signal-deep: #ffcd2e; /* primary button hover */
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Colors that follow the band they sit in. Set by tone-dark / tone-light below. */
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-fg-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-on-fg: var(--on-fg);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Put one of these on every band or card, next to its background color. */
+@utility tone-dark {
+  --fg: #ffffff;
+  --fg-soft: rgb(255 255 255 / 0.76);
+  --fg-muted: rgb(255 255 255 / 0.6);
+  --line: rgb(255 255 255 / 0.16);
+  --line-strong: rgb(255 255 255 / 0.4);
+  --on-fg: #101010;
+  --focus: #f5bc00;
+  color: var(--fg);
+}
+
+@utility tone-light {
+  --fg: #101010;
+  --fg-soft: #3b3a36;
+  --fg-muted: #5f5d58;
+  --line: #d9d6cd;
+  --line-strong: #8f8c84;
+  --on-fg: #ffffff;
+  --focus: #101010;
+  color: var(--fg);
 }
 
 @layer base {
@@ -37,12 +63,12 @@
   }
 
   body {
-    @apply overflow-x-clip bg-paper font-sans text-ink antialiased;
+    @apply overflow-x-clip font-sans antialiased;
   }
 
   /* Keep anchored sections clear of the sticky header. */
   [id] {
-    scroll-margin-top: 6.5rem;
+    scroll-margin-top: 5rem;
   }
 
   ::selection {
@@ -50,36 +76,32 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ink;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 }
 
 /* One grid for every section: headings, copy and photos share these edges. */
 @utility container-page {
-  @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
+  @apply mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-10;
 }
 
-/* Bold, wide headlines that echo the NIBRUIS wordmark. */
+/* Bold, tightly set headlines. Same face as the body, so the site speaks in one voice. */
 @utility headline {
-  font-family: var(--font-display);
-  font-stretch: 105%;
-  font-variation-settings: "wdth" 105;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
   text-wrap: balance;
 }
 
-/* Widely spaced capitals from CONTRACTING: short functional labels only (Before, After, form labels). */
-@utility label-caps {
-  font-family: var(--font-display);
-  font-stretch: 115%;
-  font-variation-settings: "wdth" 115;
-  font-weight: 600;
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+/* Section headings share one size everywhere. */
+@utility headline-section {
+  font-size: clamp(2.375rem, 1.4rem + 4vw, 4.75rem);
+}
+
+/* Page titles on service, estimate and utility pages. */
+@utility headline-page {
+  font-size: clamp(2.5rem, 1.6rem + 3.7vw, 4.75rem);
 }
 
 /* Brief highlight on the quote form when a CTA jumps to it. */

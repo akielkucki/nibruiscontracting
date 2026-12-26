@@ -3,18 +3,16 @@ import type { ReactNode } from "react";
 import { site } from "@/lib/site";
 import { Icon } from "./Icon";
 
+/** Every button on the site is a pill in one of three styles: yellow (primary), solid (header) or outlined (call). */
 const base =
-  "group inline-flex items-center justify-center gap-2.5 font-semibold whitespace-nowrap transition-colors duration-200 ease-out";
+  "group inline-flex items-center justify-center gap-2.5 rounded-full font-semibold whitespace-nowrap transition-colors duration-200 ease-out";
 
 const sizes = {
-  md: "h-11 px-5 text-[15px]",
-  lg: "h-14 px-7 text-base",
+  md: "h-12 px-6 text-base",
+  lg: "h-14 px-8 text-[17px]",
 } as const;
 
-/**
- * The one primary action. Construction yellow is reserved for this button
- * (and the occasional thin rule), so it should appear once per view.
- */
+/** The one primary action. Yellow buttons are only ever this. */
 export function EstimateButton({
   href = "/estimate",
   size = "lg",
@@ -34,23 +32,10 @@ export function EstimateButton({
   );
 }
 
-/**
- * Estimate link for the header, never yellow so yellow stays with the main CTA:
- * solid near-black on the off-white bar, outlined off-white over the home hero footage.
- */
-export function HeaderEstimateButton({
-  tone = "solid",
-  className = "",
-}: {
-  tone?: "solid" | "overlay";
-  className?: string;
-}) {
-  const tones = {
-    solid: "border border-ink bg-ink text-paper hover:bg-ink-soft",
-    overlay: "border border-paper/50 text-paper hover:border-paper hover:bg-paper hover:text-ink",
-  };
+/** Estimate link for the header: white, so yellow stays with the page's own primary action. */
+export function HeaderEstimateButton({ className = "" }: { className?: string }) {
   return (
-    <Link href="/estimate" className={`${base} ${sizes.md} ${tones[tone]} ${className}`}>
+    <Link href="/estimate" className={`${base} ${sizes.md} bg-white text-ink hover:bg-paper-deep ${className}`}>
       Request an Estimate
     </Link>
   );
@@ -59,34 +44,32 @@ export function HeaderEstimateButton({
 /** Secondary action: tap-to-call, outlined. */
 export function CallButton({
   size = "lg",
-  tone = "light",
   label,
   className = "",
 }: {
   size?: keyof typeof sizes;
-  tone?: "light" | "dark";
   label?: string;
   className?: string;
 }) {
-  const tones = {
-    light: "border border-ink text-ink hover:bg-ink hover:text-paper",
-    dark: "border border-paper/40 text-paper hover:border-paper",
-  };
   return (
-    <a href={site.phone.href} className={`${base} ${sizes[size]} ${tones[tone]} ${className}`}>
+    <a
+      href={site.phone.href}
+      className={`${base} ${sizes[size]} border border-line-strong text-fg hover:border-fg hover:bg-fg hover:text-on-fg ${className}`}
+    >
       <Icon name="phone" className="size-4" />
       {label ?? `Call ${site.phone.display}`}
     </a>
   );
 }
 
+/** Underline shared by every text link. */
+export const textLink =
+  "font-semibold text-fg underline decoration-signal decoration-2 underline-offset-[6px] transition-colors hover:decoration-fg";
+
 /** Plain text link with an arrow, for secondary navigation inside sections. */
 export function ArrowLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <Link
-      href={href}
-      className={`group inline-flex items-center gap-2 font-semibold text-ink underline decoration-rule decoration-1 underline-offset-[6px] transition-colors hover:decoration-ink ${className}`}
-    >
+    <Link href={href} className={`group inline-flex items-center gap-2 ${textLink} ${className}`}>
       {children}
       <Icon name="arrow" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
     </Link>

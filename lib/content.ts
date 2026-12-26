@@ -13,8 +13,8 @@ export type Project = {
 };
 
 /**
- * Real before/after pairs, photographed from the same spot.
- * Add new projects here; keep both photos of a pair cropped identically.
+ * Real projects, shown during and after the work.
+ * Add new projects here; keep both photos of a pair cropped to the same shape.
  */
 export const projects: Project[] = [
   {
@@ -63,15 +63,15 @@ export const promises = [
 export const steps = [
   {
     title: "Tell us about the project",
-    body: "Call, or send the 60-second form. A project lead calls you back within 1 business hour.",
+    body: "Call, or send the 60-second form. A project lead calls you back the same business day.",
   },
   {
     title: "Free on-site estimate",
-    body: "We measure, check for moisture and damage, and talk through options, usually within 48 hours.",
+    body: "We measure, check for moisture and damage, and talk through options, usually within a week.",
   },
   {
     title: "Clear written quote",
-    body: "Line-item pricing, a start date and a finish date. No pressure, no surprise add-ons.",
+    body: "Line-item pricing, a start date and a finish date. No pressure, no surprise add-ons. Any change is approved by you in writing first.",
   },
   {
     title: "Finished & walked through",
@@ -82,15 +82,15 @@ export const steps = [
 export const faqs = [
   {
     q: "Are your estimates really free?",
-    a: "Yes. The on-site visit, measurements and written quote are free with no obligation. Most estimates are scheduled within 48 hours of your call.",
+    a: "Yes. The on-site visit, measurements and written quote are free with no obligation. Most estimates are scheduled within a week of your call.",
   },
   {
-    q: "Are you licensed and insured in Pennsylvania?",
-    a: "Yes. We're a registered Pennsylvania Home Improvement Contractor and carry general liability and workers' compensation insurance. We're happy to send certificates before we start.",
+    q: "Are you registered and insured in Pennsylvania?",
+    a: "Yes. We're a registered Pennsylvania Home Improvement Contractor and carry general liability insurance. We're happy to send certificates before we start.",
   },
   {
     q: "Can you handle several trades in the same project?",
-    a: "That's our specialty. One crew sequences the work: electrical and HVAC rough-in first, then drywall, then paint, then floors last so they stay pristine. It's usually faster and cheaper than coordinating separate contractors.",
+    a: "That's our specialty. One point of contact sequences the work: electrical and HVAC rough-in first, then drywall, then paint, then floors last so they stay pristine. It's usually faster and cheaper than coordinating separate contractors.",
   },
   {
     q: "How soon can you start?",

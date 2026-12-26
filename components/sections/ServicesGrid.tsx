@@ -1,50 +1,41 @@
 import Link from "next/link";
-import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ServiceTile } from "@/components/ui/ServiceTile";
 import { services } from "@/lib/services";
 
-/** Concise services overview: flat columns divided by hairlines, no cards. Three across on desktop, then wraps. */
+/** The five services as photo tiles, with a sixth tile for visitors who aren't sure what they need. */
 export function ServicesGrid() {
   return (
-    <section id="services" aria-labelledby="services-title" className="border-t border-rule py-20 lg:py-28">
+    <section id="services" aria-labelledby="services-title" className="tone-dark bg-ink py-20 lg:py-28">
       <div className="container-page">
         <SectionHeading
           id="services-title"
-          title="One Crew, Every Trade"
-          intro="Drywall, painting, flooring, electrical and HVAC from one team, so a room is wired, heated, finished and floored on a single schedule with a single written quote."
+          title="What We Do"
+          intro="Drywall, painting, flooring, electrical and HVAC through one point of contact, so a room is wired, heated, finished and floored on a single schedule with a single written quote."
         />
 
-        <RevealGroup
-          as="ul"
-          className="mt-14 grid border-t border-ink md:grid-cols-2 md:gap-x-8 lg:mt-20 lg:grid-cols-3"
-          stagger={0.1}
-        >
+        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {services.map((s) => (
-            <RevealItem
-              as="li"
-              key={s.slug}
-              className="flex flex-col border-b border-rule py-10 md:py-12"
-            >
-              <h3 className="headline text-[26px] lg:text-[30px]">{s.name}</h3>
-              <p className="mt-4 max-w-sm text-[17px] leading-relaxed text-ink-soft">{s.short}</p>
-              <ul className="mt-8 border-t border-rule">
-                {s.highlights.map((h) => (
-                  <li key={h} className="border-b border-rule py-3 text-[15px] text-ink">
-                    {h}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={`/services/${s.slug}`}
-                className="group mt-8 inline-flex items-center gap-2 self-start font-semibold text-ink underline decoration-rule underline-offset-[6px] transition-colors hover:decoration-ink"
-              >
-                {s.name} services
-                <Icon name="arrow" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
-            </RevealItem>
+            <li key={s.slug}>
+              <ServiceTile service={s} sizes="(min-width: 1360px) 420px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw" />
+            </li>
           ))}
-        </RevealGroup>
+          <li>
+            <Link
+              href="/estimate"
+              className="group flex h-full min-h-52 items-end justify-between gap-6 rounded-2xl bg-signal p-6 text-ink transition-colors hover:bg-signal-deep sm:min-h-80 lg:min-h-96 lg:p-8"
+            >
+              <div>
+                <h3 className="headline text-[32px] lg:text-4xl">Not Sure? Ask Us.</h3>
+                <p className="mt-3 max-w-xs text-base leading-snug">
+                  Tell us about the room. We’ll tell you what it needs.
+                </p>
+              </div>
+              <Icon name="arrow" className="mb-1 size-6 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
+          </li>
+        </ul>
       </div>
     </section>
   );

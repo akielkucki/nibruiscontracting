@@ -16,6 +16,10 @@ export type Service = {
   intro: string;
   highlights: string[];
   includes: { title: string; body: string }[];
+  /** Extra line under the What's Included list. */
+  includesNote?: string;
+  /** Set when furniture moving is quoted separately instead of included in every job. */
+  furnitureMovingQuoted?: boolean;
   /** Hero photo. Real project photos where we have them. */
   photo: Photo;
   /** Small label on the hero photo, e.g. "After" for a finished project. */
@@ -30,7 +34,7 @@ export const services: Service[] = [
     name: "Drywall",
     lower: "drywall",
     title: "Drywall Installation & Repair",
-    h1: "Drywall installation & repair in Bucks County",
+    h1: "Drywall Installation & Repair in Bucks County",
     metaTitle: "Drywall Installation & Repair in Bucks County, PA",
     metaDescription:
       "Drywall hanging, taping, finishing and repair across Bucks County. Basement finishes, water-damage repair and Level 5 smooth walls. Free on-site estimates.",
@@ -56,11 +60,11 @@ export const services: Service[] = [
       },
       {
         q: "How long does a basement drywall job take?",
-        a: "A typical 600–900 sq ft basement takes 5–8 working days from hanging to final sanding, including dry time between coats. We give you a firm schedule in your written quote.",
+        a: "It depends on the size and the dry time between coats. We give you a firm schedule in your written quote.",
       },
       {
         q: "Do you handle the painting after the drywall?",
-        a: "Yes, and most clients have us do it. One crew means no finger-pointing between trades and no waiting on a second contractor's schedule.",
+        a: "Yes. One point of contact means no finger-pointing between trades and no waiting on a second contractor's schedule.",
       },
     ],
   },
@@ -69,10 +73,10 @@ export const services: Service[] = [
     name: "Painting",
     lower: "painting",
     title: "Interior & Exterior Painting",
-    h1: "Interior & exterior painting in Bucks County",
+    h1: "Interior & Exterior Painting in Bucks County",
     metaTitle: "Interior & Exterior Painting in Bucks County, PA",
     metaDescription:
-      "Interior and exterior house painting, trim, cabinets and staining across Bucks County. Lead-safe prep, premium paints and spotless cleanup. Free estimates.",
+      "Interior and exterior house painting, trim, cabinets and staining across Bucks County. Careful prep, premium paints and spotless cleanup. Free estimates.",
     short: "Interior & exterior painting, trim and cabinets, with obsessive prep.",
     intro:
       "Great paint jobs are 70% prep. We patch, caulk, sand and prime before a drop of finish goes on, then cut lines so crisp you'll check them twice.",
@@ -81,7 +85,7 @@ export const services: Service[] = [
       { title: "Walls & ceilings", body: "Full prep, two finish coats and razor-sharp cut lines, with furniture moved and covered." },
       { title: "Trim, doors & built-ins", body: "Sanded, caulked and finished in a durable enamel that won't yellow or block." },
       { title: "Cabinet refinishing", body: "A sprayed, factory-smooth finish for kitchen and vanity cabinets at a fraction of replacement cost." },
-      { title: "Exterior painting", body: "Siding, trim, doors and shutters, with lead-safe prep on pre-1978 homes." },
+      { title: "Exterior painting", body: "Siding, trim, doors and shutters." },
       { title: "Decks & fences", body: "Power-washing, repairs and penetrating stain that's built for Pennsylvania winters." },
       { title: "Color consultation", body: "Large painted samples on your walls so you choose in your own light, not a showroom's." },
     ],
@@ -94,10 +98,6 @@ export const services: Service[] = [
         a: "Premium lines from Sherwin-Williams and Benjamin Moore by default, chosen for the room: scrubbable finishes for hallways and kids' rooms, mildew-resistant for baths. You can always specify your own.",
       },
       {
-        q: "Is my older home safe to paint?",
-        a: "Many Bucks County homes were built before 1978 and may contain lead paint. Our crew follows EPA lead-safe (RRP) practices for containment, dust control and cleanup.",
-      },
-      {
         q: "Can we stay home while you paint?",
         a: "Absolutely. We use low-odor, low-VOC paints, work room by room, and put your rooms back together at the end of each day.",
       },
@@ -108,7 +108,7 @@ export const services: Service[] = [
     name: "Flooring",
     lower: "flooring",
     title: "Flooring Installation",
-    h1: "Flooring installation in Bucks County",
+    h1: "Flooring Installation in Bucks County",
     metaTitle: "Flooring Installation in Bucks County, PA: LVP, Hardwood & Tile",
     metaDescription:
       "Luxury vinyl plank, hardwood, laminate and tile installation in Bucks County. Subfloor leveling, trim and transitions included. Free on-site estimates.",
@@ -124,11 +124,12 @@ export const services: Service[] = [
       { title: "Subfloor repair & leveling", body: "We fix squeaks, replace soft spots and self-level dips before a single plank goes down." },
       { title: "Trim, stairs & transitions", body: "New baseboard and shoe, stair nosing and flush transitions between rooms." },
     ],
+    furnitureMovingQuoted: true,
     photo: stockPhotos.flooringInstall,
     faqs: [
       {
         q: "Do you move furniture and remove the old flooring?",
-        a: "Yes. We move furniture out and back, tear out and haul away old carpet, vinyl or laminate, and leave the room broom-clean. Appliance moves are quoted up front.",
+        a: "Yes. Furniture moving, tear-out and haul-away can be added to your quote. Older vinyl may need asbestos testing first.",
       },
       {
         q: "Should I choose LVP or hardwood?",
@@ -136,7 +137,7 @@ export const services: Service[] = [
       },
       {
         q: "How long before we can walk on the new floor?",
-        a: "Floating floors and LVP can be walked on immediately. Glue-down hardwood and tile need 24 hours before light traffic. We'll plan the install around your routine.",
+        a: "Floating floors can be walked on right away. Glue-down floors and tile need at least 24 hours.",
       },
     ],
   },
@@ -147,7 +148,7 @@ export const services: Service[] = [
     name: "Electrical",
     lower: "electrical",
     title: "Residential Electrical",
-    h1: "Residential electrical work in Bucks County",
+    h1: "Residential Electrical Work in Bucks County",
     metaTitle: "Residential Electrical Services in Bucks County, PA",
     metaDescription:
       "Lighting, outlets, ceiling fans, panel upgrades and remodel wiring across Bucks County. Permitted, inspected work with clean patching. Free estimates.",
@@ -160,10 +161,12 @@ export const services: Service[] = [
       { title: "Outlets, switches & GFCIs", body: "Added circuits and outlets, USB and smart switches, and GFCI/AFCI protection where code calls for it." },
       { title: "Ceiling fans", body: "Fans hung on properly rated boxes and braced so they run quiet and wobble-free." },
       { title: "Panel upgrades", body: "Service and panel upgrades for EV chargers, additions and older homes running out of breaker space." },
-      { title: "Remodel & basement wiring", body: "Rough-in for finished basements, kitchens and additions, sequenced ahead of our own drywall crew." },
+      { title: "Remodel & basement wiring", body: "Rough-in for finished basements, kitchens and additions, sequenced ahead of the drywall." },
       { title: "Troubleshooting & repairs", body: "Dead outlets, tripping breakers and flickering lights traced to the cause and fixed." },
     ],
-    photo: stockPhotos.electricalPanel,
+    includesNote:
+      "Electrical work is performed by a qualified, insured electrician, licensed where the township requires it.",
+    photo: stockPhotos.kitchenLighting,
     faqs: [
       {
         q: "Do you pull permits for electrical work?",
@@ -171,7 +174,7 @@ export const services: Service[] = [
       },
       {
         q: "Will you patch the walls after running new wire?",
-        a: "Yes, and that's the advantage of one crew. We fish wire through the smallest openings we can, then patch, texture-match and paint them ourselves.",
+        a: "Yes, and that's the advantage of one point of contact. We fish wire through the smallest openings we can, then our team patches, texture-matches and paints them.",
       },
       {
         q: "Can my panel handle an EV charger?",
@@ -186,7 +189,7 @@ export const services: Service[] = [
     name: "HVAC",
     lower: "HVAC",
     title: "Heating & Cooling (HVAC)",
-    h1: "Heating & cooling services in Bucks County",
+    h1: "Heating & Cooling Services in Bucks County",
     metaTitle: "HVAC Installation & Repair in Bucks County, PA",
     metaDescription:
       "Furnace, heat pump, central AC and ductless mini-split installation and repair across Bucks County. Ductwork for remodels and basements. Free estimates.",
@@ -210,7 +213,7 @@ export const services: Service[] = [
       },
       {
         q: "Can you add heating and cooling to my finished basement?",
-        a: "Yes. We extend your existing ductwork when the system has capacity, or add a ductless mini-split when it doesn't, then frame and drywall around it with our own crew.",
+        a: "Yes. We extend your existing ductwork when the system has capacity, or add a ductless mini-split when it doesn't.",
       },
       {
         q: "Are heat pumps worth it in Pennsylvania?",

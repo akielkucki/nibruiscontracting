@@ -1,15 +1,13 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { FadeIn } from "@/components/motion/Effects";
 import { EstimateForm } from "@/components/forms/EstimateForm";
-import { EstimateButton } from "@/components/ui/Cta";
+import { CallButton, EstimateButton } from "@/components/ui/Cta";
 import type { Photo } from "@/lib/images";
-import { site } from "@/lib/site";
 
 /**
- * Service-page first screen: a direct headline and a large finished-project photo on the left,
- * the quote form on the side (the home page uses HomeHero). The form's yellow "Request an Estimate" button is the
- * single primary action on desktop; on phones a button under the intro jumps to the form.
+ * Service-page first screen: a direct headline and a large photo on the left, the quote form on
+ * the right (the home page uses HomeHero). The form's yellow button is the single primary action
+ * on desktop; on phones a button under the intro jumps to the form.
  */
 export function Hero({
   title,
@@ -33,77 +31,72 @@ export function Hero({
   source: string;
 }) {
   return (
-    <section aria-labelledby="hero-title" className="pt-8 pb-20 sm:pt-12 lg:pt-12 lg:pb-28">
+    <section aria-labelledby="hero-title" className="tone-dark bg-ink pt-8 pb-20 lg:pt-12 lg:pb-28">
       <div className="container-page grid gap-x-8 gap-y-14 lg:grid-cols-12">
         <div className="lg:col-span-7 xl:col-span-8">
-          <FadeIn>
-            {breadcrumb}
-            <h1 id="hero-title" className="headline text-[34px] sm:text-6xl xl:text-[64px]">
-              {title}
-            </h1>
-            <p className="mt-5 max-w-[40rem] text-[17px] leading-relaxed text-pretty text-ink-soft sm:mt-6 sm:text-xl">{intro}</p>
+          {breadcrumb}
+          <h1 id="hero-title" className="headline headline-page">
+            {title}
+          </h1>
+          <p className="mt-6 max-w-[42rem] text-lg leading-relaxed text-pretty text-fg-soft sm:text-xl">{intro}</p>
 
-            {highlights && (
-              <ul className="mt-8 grid max-w-[40rem] border-t border-rule sm:grid-cols-2 sm:gap-x-8">
-                {highlights.map((h) => (
-                  <li key={h} className="border-b border-rule py-3 text-[15px] font-medium text-ink">
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            )}
+          {highlights && (
+            <ul className="mt-8 grid max-w-[42rem] border-t border-line sm:grid-cols-2 sm:gap-x-8">
+              {highlights.map((h) => (
+                <li key={h} className="border-b border-line py-3.5 text-base font-medium">
+                  {h}
+                </li>
+              ))}
+            </ul>
+          )}
 
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6 xl:hidden">
-              <EstimateButton href="#quote" className="lg:hidden" />
-              <p className="text-[15px] text-ink-soft">
-                Prefer to talk?{" "}
-                <a
-                  href={site.phone.href}
-                  className="font-semibold whitespace-nowrap text-ink underline decoration-rule underline-offset-[6px] hover:decoration-ink"
-                >
-                  Call {site.phone.display}
-                </a>
-              </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <EstimateButton href="#quote" className="lg:hidden" />
+            <CallButton />
+          </div>
+
+          <figure className="mt-10 lg:mt-12">
+            <div className="relative aspect-[6/5] overflow-hidden rounded-2xl bg-white/10 lg:aspect-[4/3]">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                preload
+                fetchPriority="high"
+                quality={90}
+                sizes="(min-width: 1360px) 844px, (min-width: 1024px) 60vw, 100vw"
+                className="object-cover object-[50%_40%]"
+              />
+              {photoLabel && <PhotoTag label={photoLabel} />}
             </div>
-          </FadeIn>
-
-          <FadeIn delay={0.1} className="mt-10 lg:mt-12">
-            <figure>
-              <div className="relative aspect-[6/5] overflow-hidden bg-paper-deep">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  preload
-                  fetchPriority="high"
-                  quality={90}
-                  sizes="(min-width: 1320px) 816px, (min-width: 1024px) 60vw, 100vw"
-                  className="object-cover object-[50%_40%]"
-                />
-                {photoLabel && (
-                  <span className="label-caps absolute top-0 left-0 bg-ink px-4 py-3 text-paper">{photoLabel}</span>
-                )}
-              </div>
-              {photoCaption && <figcaption className="mt-3 text-sm text-ink-muted">{photoCaption}</figcaption>}
-            </figure>
-          </FadeIn>
+            {photoCaption && <figcaption className="mt-3 text-[15px] text-fg-muted">{photoCaption}</figcaption>}
+          </figure>
         </div>
 
-        <FadeIn delay={0.2} className="lg:col-span-5 xl:col-span-4">
-          <div
-            id="quote"
-            className="quote-target scroll-mt-28 border border-t-[3px] border-rule border-t-signal bg-surface p-5 sm:p-8"
-          >
+        <div className="lg:col-span-5 xl:col-span-4">
+          <div id="quote" className="quote-target tone-light scroll-mt-24 rounded-3xl bg-surface p-6 sm:p-8 lg:sticky lg:top-26">
             <EstimateForm
               source={source}
               defaultServices={defaultServices}
-              title="Get a free estimate"
+              title="Get a Free Estimate"
               subtitle="Four quick fields. A project lead calls you back to book an on-site visit."
             />
           </div>
-
-        </FadeIn>
+        </div>
       </div>
     </section>
+  );
+}
+
+/** Corner label on project photos: yellow for finished work, white for work in progress. */
+export function PhotoTag({ label }: { label: string }) {
+  return (
+    <span
+      className={`absolute top-4 left-4 rounded-full px-4 py-2 text-sm leading-none font-semibold text-ink ${
+        label === "After" ? "bg-signal" : "bg-white"
+      }`}
+    >
+      {label}
+    </span>
   );
 }

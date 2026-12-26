@@ -5,22 +5,22 @@ import { services } from "@/lib/services";
 import { site, towns } from "@/lib/site";
 
 const credentials = [
-  ["License", site.license],
-  ["Insurance", "Fully licensed & insured"],
+  ["Registration", site.license],
+  ["Insurance", "PA registered & insured"],
   ["Quotes", "Written, fixed-price"],
   ["Warranty", site.warranty.replace(" workmanship warranty", " workmanship")],
 ] as const;
 
-/** Near-black footer, like the dark variant on the brand sheet: off-white lockup, yellow kept to the logo. */
+/** Near-black footer that continues the estimate band above it. */
 export function Footer() {
   return (
-    <footer className="bg-ink pb-24 text-paper/70 md:pb-0">
-      <div className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-24">
-        <div className="lg:col-span-5">
-          <Logo tone="dark" className="h-9 lg:h-10" />
-          <p className="mt-8 max-w-sm text-[15px] leading-relaxed">
-            Drywall, painting, flooring, electrical and HVAC for homes across {site.county}. One crew, one written quote, one team
-            accountable for the finish.
+    <footer className="tone-dark border-t border-line bg-ink pb-24 text-fg-soft md:pb-0">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
+        <div className="text-fg lg:col-span-5">
+          <Logo className="h-9 lg:h-10" />
+          <p className="mt-8 max-w-sm text-base leading-relaxed text-fg-soft">
+            Drywall, painting, flooring, electrical and HVAC for homes across {site.county}. One point of contact, one
+            written quote, and our team accountable for the finish.
           </p>
         </div>
 
@@ -36,48 +36,48 @@ export function Footer() {
 
         <FooterCol title="Contact" className="lg:col-span-4 lg:col-start-9">
           <li>
-            <a href={site.phone.href} className="headline text-xl text-paper transition-colors hover:text-paper/70">
+            <a href={site.phone.href} className="headline text-2xl text-fg transition-colors hover:text-fg-soft">
               {site.phone.display}
             </a>
           </li>
           <li>
-            <a href={`mailto:${site.email}`} className="transition-colors hover:text-paper">
+            <a href={`mailto:${site.email}`} className="transition-colors hover:text-fg">
               {site.email}
             </a>
           </li>
           {site.hours.map((h) => (
             <li key={h.days} className="flex gap-4">
               <span className="w-20 shrink-0">{h.days}</span>
-              <span className="text-paper">{h.time}</span>
+              <span className="text-fg">{h.time}</span>
             </li>
           ))}
-          <li className="pt-2 text-sm leading-relaxed">
-            Serving {towns.slice(0, 8).join(", ")} and all of {site.county}.
+          <li className="pt-2 text-[15px] leading-relaxed">
+            Serving {towns.join(", ")} and nearby {site.county}.
           </li>
         </FooterCol>
       </div>
 
       <div className="container-page">
-        <dl className="grid grid-cols-2 border-t border-paper/15 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-6 border-t border-line py-4 lg:grid-cols-4 lg:py-6">
           {credentials.map(([k, v]) => (
-            <div
-              key={k}
-              className="py-6 max-lg:odd:pr-6 lg:border-l lg:border-paper/15 lg:px-8 lg:py-8 lg:first:border-l-0 lg:first:pl-0"
-            >
-              <dt className="label-caps text-paper/50">{k}</dt>
-              <dd className="mt-3 text-[15px] font-semibold text-paper">{v}</dd>
+            <div key={k} className="py-4">
+              <dt className="text-[15px] text-fg-muted">{k}</dt>
+              <dd className="mt-1 text-base font-semibold text-fg">{v}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="flex flex-col gap-3 border-t border-paper/15 py-6 text-[13px] md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 border-t border-line py-6 text-sm md:flex-row md:items-center md:justify-between md:gap-8">
           <p>
-            © {site.legalName} · {site.city}, {site.region}
+            © {site.name} · Serving {site.serviceArea}
           </p>
-          <p className="flex flex-wrap gap-x-6 gap-y-1">
-            {site.certifications.map((c) => (
-              <span key={c}>{c}</span>
-            ))}
+          <p className="flex flex-wrap gap-x-6 gap-y-2">
+            <span>
+              {site.name} is a trade name of {site.legalName}
+            </span>
+            <Link href="/privacy" className="text-fg underline underline-offset-4 transition-colors hover:text-fg-soft">
+              Privacy Policy
+            </Link>
           </p>
         </div>
       </div>
@@ -88,8 +88,8 @@ export function Footer() {
 function FooterCol({ title, className = "", children }: { title: string; className?: string; children: ReactNode }) {
   return (
     <div className={className}>
-      <h2 className="label-caps text-paper">{title}</h2>
-      <ul className="mt-6 space-y-3 text-[15px]">{children}</ul>
+      <h2 className="text-base font-semibold text-fg">{title}</h2>
+      <ul className="mt-5 space-y-3 text-base">{children}</ul>
     </div>
   );
 }
@@ -97,7 +97,7 @@ function FooterCol({ title, className = "", children }: { title: string; classNa
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <li>
-      <Link href={href} className="transition-colors hover:text-paper">
+      <Link href={href} className="transition-colors hover:text-fg">
         {children}
       </Link>
     </li>

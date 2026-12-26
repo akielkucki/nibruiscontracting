@@ -10,7 +10,7 @@ const local = (img: StaticImageData, alt: string): Photo => ({ src: img, alt, wi
 
 /**
  * Real Nibruis project photos. Each before/after pair was cut from the supplied
- * composites with identical crops, so both halves keep the same framing.
+ * composites with identical crops, so both halves share the same shape. The "before" shots were taken once work had started.
  */
 export const projectPhotos = {
   ceilingBefore: local(
@@ -31,19 +31,19 @@ export const projectPhotos = {
  */
 export const stockPhotos = {
   flooringInstall: {
-    src: "https://images.unsplash.com/photo-1731185752376-a4cf3e8556fa?auto=format&fit=crop&q=80",
+    src: "https://images.unsplash.com/photo-1731185752376-a4cf3e8556fa?auto=format&fit=crop&w=2000&q=80",
     alt: "Installer laying click-lock plank flooring across a room",
     width: 1600,
     height: 1200,
   },
-  electricalPanel: {
-    src: "https://images.unsplash.com/photo-1576446470246-499c738d1c8e?auto=format&fit=crop&q=80",
-    alt: "Rows of circuit breakers in a home electrical panel",
+  kitchenLighting: {
+    src: "https://images.unsplash.com/photo-1649083048391-1c9e82472f65?auto=format&fit=crop&w=2000&q=80",
+    alt: "Kitchen with brass pendant lights over the island and recessed ceiling lighting",
     width: 1600,
-    height: 1200,
+    height: 1067,
   },
   hvacCondenser: {
-    src: "https://images.unsplash.com/photo-1718203862467-c33159fdc504?auto=format&fit=crop&q=80",
+    src: "https://images.unsplash.com/photo-1718203862467-c33159fdc504?auto=format&fit=crop&w=2000&q=80",
     alt: "Outdoor air-conditioning condenser beside a brick wall",
     width: 1500,
     height: 1000,

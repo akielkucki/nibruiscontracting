@@ -1,10 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { useActionState, useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { submitEstimate } from "@/app/actions";
 import { AttributionFields } from "@/components/AttributionTracker";
 import { Icon } from "@/components/ui/Icon";
+import { StepNumber } from "@/components/ui/StepNumber";
 import { heardAboutOptions, initialLeadState, serviceOptions, timelineOptions, type LeadState } from "@/lib/lead";
 import { site } from "@/lib/site";
 
@@ -16,8 +18,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  * - full: adds email, timeline and project notes (all optional), for /estimate and CTA bands
  * Every form also sends the visitor's saved UTM / ad-click attribution as hidden fields.
  * Research: ≤5 required fields, action-specific button copy, trust next to submit.
- * Visual: flat surfaces, square corners, thin borders; the yellow submit is the page's primary action.
- * Pass submitTone="ink" where a yellow button already leads the view (the home hero).
+ * Visual: sits in a white rounded card; the yellow submit is the page's primary action.
  */
 export function EstimateForm({
   variant = "compact",
@@ -25,10 +26,8 @@ export function EstimateForm({
   source,
   title,
   subtitle,
-  submitTone = "signal",
 }: {
   variant?: "compact" | "full";
-  submitTone?: "signal" | "ink";
   defaultServices?: string[];
   source: string;
   title?: ReactNode;
@@ -54,24 +53,18 @@ export function EstimateForm({
           className="relative"
           exit={{ opacity: 0, y: -12, transition: { duration: 0.25 } }}
           aria-describedby={state.message ? `${id}-status` : undefined}
-
         >
           {(title || subtitle) && (
             <div className="mb-5">
-              {title && <h2 className="headline text-[22px] sm:text-2xl">{title}</h2>}
-              {subtitle && <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{subtitle}</p>}
+              {title && <h2 className="headline text-[26px] sm:text-[28px]">{title}</h2>}
+              {subtitle && <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">{subtitle}</p>}
             </div>
           )}
 
           <input type="hidden" name="source" value={source} />
           <AttributionFields />
-          {/* Honeypot */}
-          <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-            <label>
-              Company
-              <input type="text" name="company" tabIndex={-1} autoComplete="off" />
-            </label>
-          </div>
+          {/* Spam trap. A checkbox, because browsers and password managers only autofill text fields. */}
+          <input type="checkbox" name="botcheck" value="1" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
           <fieldset>
             <legend className="mb-2.5 text-sm font-semibold text-ink">
@@ -92,10 +85,10 @@ export function EstimateForm({
                     aria-pressed={on}
                     onClick={() => toggle(opt.value)}
                     whileTap={{ scale: 0.96 }}
-                    className={`relative inline-flex h-11 cursor-pointer items-center gap-2 border px-3.5 text-[15px] sm:px-4 font-medium transition-colors duration-200 select-none ${
+                    className={`relative inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[15px] font-medium transition-colors duration-200 select-none ${
                       on
-                        ? "border-ink bg-ink text-paper"
-                        : "border-rule-strong bg-white text-ink hover:border-ink"
+                        ? "border-ink bg-ink text-white"
+                        : "border-line-strong bg-white text-ink hover:border-ink"
                     }`}
                   >
                     <AnimatePresence initial={false}>
@@ -147,7 +140,7 @@ export function EstimateForm({
                 name="zip"
                 inputMode="numeric"
                 autoComplete="postal-code"
-                placeholder="18901"
+                placeholder="19020"
                 pattern="\d{5}"
                 maxLength={5}
                 required
@@ -176,7 +169,7 @@ export function EstimateForm({
                 />
                 <div className="sm:col-span-2">
                   <label htmlFor={`${id}-details`} className="mb-1.5 block text-sm font-semibold text-ink">
-                    Tell us about the project <span className="font-normal text-ink-muted">(optional)</span>
+                    Tell us about the project <span className="font-normal text-fg-muted">(optional)</span>
                   </label>
                   <textarea
                     id={`${id}-details`}
@@ -184,7 +177,7 @@ export function EstimateForm({
                     rows={3}
                     defaultValue={state.values?.details}
                     placeholder="e.g. Replace a water-damaged ceiling and repaint the room"
-                    className="w-full resize-y border border-rule-strong bg-white px-4 py-3 text-[15px] text-ink transition-colors outline-none placeholder:text-ink-muted/70 hover:border-ink focus:border-ink focus:ring-1 focus:ring-ink"
+                    className="w-full resize-y rounded-xl border border-line-strong bg-white px-4 py-3 text-base text-ink transition-colors outline-none placeholder:text-fg-muted/70 hover:border-ink focus:border-ink focus:ring-1 focus:ring-ink"
                   />
                 </div>
               </>
@@ -207,7 +200,7 @@ export function EstimateForm({
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
-                className="mt-4 overflow-hidden border-l-2 border-red-700 bg-red-50 px-3 py-2 text-sm font-medium text-red-800"
+                className="mt-4 overflow-hidden rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
               >
                 {state.message}
               </motion.p>
@@ -218,9 +211,7 @@ export function EstimateForm({
             type="submit"
             disabled={pending}
             whileTap={{ scale: 0.98 }}
-            className={`group mt-6 inline-flex h-14 w-full items-center justify-center gap-2.5 px-6 text-base font-semibold transition-colors disabled:cursor-wait disabled:opacity-80 ${
-              submitTone === "ink" ? "bg-ink text-paper hover:bg-ink-soft" : "bg-signal text-ink hover:bg-signal-deep"
-            }`}
+            className="group mt-6 inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-signal px-6 text-[17px] font-semibold text-ink transition-colors hover:bg-signal-deep disabled:cursor-wait disabled:opacity-80"
           >
             {pending ? (
               <>
@@ -240,8 +231,11 @@ export function EstimateForm({
             )}
           </motion.button>
 
-          <p className="mt-4 text-center text-[13px] leading-relaxed text-ink-muted">
-            Free and no obligation · Call-back within {site.responseTime} · We never share your details
+          <p className="mt-4 text-center text-[13px] leading-relaxed text-fg-muted">
+            Free and no obligation · Call-back {site.responseTime} · We never sell your details ·{" "}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
+              Privacy
+            </Link>
           </p>
         </motion.form>
       )}
@@ -267,17 +261,17 @@ function Field({
   return (
     <div className={className}>
       <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-ink">
-        {label} {optional && <span className="font-normal text-ink-muted">(optional)</span>}
+        {label} {optional && <span className="font-normal text-fg-muted">(optional)</span>}
       </label>
       <input
         id={id}
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-err` : undefined}
-        className={`h-12 w-full border bg-white px-4 text-[15px] text-ink transition-colors outline-none placeholder:text-ink-muted/70 focus:ring-1 ${
+        className={`h-12 w-full rounded-xl border bg-white px-4 text-base text-ink transition-colors outline-none placeholder:text-fg-muted/70 focus:ring-1 ${
           error
             ? "border-red-700 focus:border-red-700 focus:ring-red-700"
-            : "border-rule-strong hover:border-ink focus:border-ink focus:ring-ink"
+            : "border-line-strong hover:border-ink focus:border-ink focus:ring-ink"
         }`}
         {...input}
       />
@@ -303,14 +297,17 @@ function Select({
   return (
     <div className={className}>
       <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-ink">
-        {label} <span className="font-normal text-ink-muted">(optional)</span>
+        {label} <span className="font-normal text-fg-muted">(optional)</span>
       </label>
       <div className="relative">
         <select
+          // React resets the form after each submit and only marks a select's default on mount,
+          // so remount it to keep the visitor's choice when a submit fails.
+          key={defaultValue}
           id={id}
           name={name}
           defaultValue={defaultValue ?? ""}
-          className="h-12 w-full appearance-none border border-rule-strong bg-white px-4 pr-10 text-[15px] text-ink transition-colors outline-none hover:border-ink focus:border-ink focus:ring-1 focus:ring-ink"
+          className="h-12 w-full appearance-none rounded-xl border border-line-strong bg-white px-4 pr-10 text-base text-ink transition-colors outline-none hover:border-ink focus:border-ink focus:ring-1 focus:ring-ink"
         >
           <option value="">Select one</option>
           {options.map((o) => (
@@ -319,7 +316,7 @@ function Select({
         </select>
         <Icon
           name="chevronDown"
-          className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-ink-muted"
+          className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-fg-muted"
         />
       </div>
     </div>
@@ -354,7 +351,7 @@ function Success({ state }: { state: LeadState }) {
       transition={{ duration: 0.5, ease: EASE }}
       className="py-6 text-center"
     >
-      <div className="mx-auto grid size-14 place-items-center bg-ink">
+      <div className="mx-auto grid size-14 place-items-center rounded-full bg-ink">
         <svg viewBox="0 0 24 24" className="size-7 text-signal" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <motion.path
             d="M20 6 9 17l-5-5"
@@ -367,11 +364,11 @@ function Success({ state }: { state: LeadState }) {
       <h3 className="headline mt-6 text-2xl">
         Thanks, {state.firstName}! Request received.
       </h3>
-      <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-ink-soft">
-        A project lead will call you within {site.responseTime} ({site.hoursShort}) to book your free on-site estimate.
+      <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-fg-soft">
+        A project lead will call you {site.responseTime} ({site.hoursShort}) to book your free on-site estimate.
       </p>
-      <ol className="mx-auto mt-6 max-w-xs divide-y divide-rule border-y border-rule text-left text-sm text-ink-soft">
-        {["We call to learn about the project", "Free on-site visit, usually within 48 hrs", "Written, fixed-price quote"].map(
+      <ol className="mx-auto mt-6 max-w-xs divide-y divide-line border-y border-line text-left text-sm text-fg-soft">
+        {["We call to learn about the project", `Free on-site visit, usually ${site.estimateWindow}`, "Written, fixed-price quote"].map(
           (s, i) => (
             <motion.li
               key={s}
@@ -380,13 +377,13 @@ function Success({ state }: { state: LeadState }) {
               transition={{ delay: 0.5 + i * 0.12 }}
               className="flex items-center gap-4 py-3"
             >
-              <span className="label-caps w-6 shrink-0 tracking-[0.1em] text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
+              <StepNumber n={i + 1} />
               {s}
             </motion.li>
           ),
         )}
       </ol>
-      <p className="mt-6 text-sm text-ink-muted">
+      <p className="mt-6 text-sm text-fg-muted">
         Need us sooner?{" "}
         <a href={site.phone.href} className="font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4">
           Call {site.phone.display}
